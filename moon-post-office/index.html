@@ -622,7 +622,7 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 .archive-letter.open{display:block;animation:unfold .5s var(--ease) both}
 .archive-letter .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(138,116,68,.22);
   font-family:var(--en);font-style:italic;font-size:10px;letter-spacing:.12em;color:#8A7C60}
-.archive-letter p{margin:0;font-family:var(--serif);font-size:clamp(13px,3.2vw,15px);line-height:2;letter-spacing:.02em}
+.archive-letter p{white-space:pre-line;margin:0;font-family:var(--serif);font-size:clamp(13px,3.2vw,15px);line-height:2;letter-spacing:.02em}
 .archive-letter .from{display:block;margin-top:10px;text-align:right;font-size:11px;color:#7A6A4D}
 .archive-count{margin-top:8px;font-size:11px;letter-spacing:.14em;color:var(--mist-dim)}
 
@@ -1065,11 +1065,10 @@ input,textarea{border-radius:12px}
           </div>
 
           <p class="salut"><span class="js-name">远方的朋友</span>：</p>
-          <p>见字如面。</p>
-          <p>这封信在抽屉里放了很久。久到纸角发黄，久到局长每天擦桌子的时候，都会顺手把它往灯下挪一挪——他总说，信要见一点光，才走得动路。</p>
-          <p>雾灯镇只有三条街。花店、咖啡馆、档案室，各占一盏灯。今夜风大，邮局屋顶的七颗星被吹散了，落在镇子上空，亮得很不安稳。我得守着柜台，走不开。</p>
-          <p>所以想请你帮个忙：替我把这三条街走一遍，把星星一颗一颗找回来。它们认得路，只是需要有人先抬头。</p>
-          <p>不急。月亮今晚升得慢，足够你把每一步都走完。</p>
+          <p>这封信在抽屉底层压了很久，纸角已经有些发黄，折痕处也磨毛了。</p>
+          <p>雾灯镇不大，一共只有三条街。花店、咖啡馆和档案室，各自占着一盏路灯。今夜风起得急，邮局屋顶那七颗用来辨向的星，被吹散在了镇子各处。</p>
+          <p>我还要守着夜班的柜台，实在走不开。如果你正好路过，能不能替我走遍这三条街，把那七颗星星一颗颗找回来。</p>
+          <p>不用急，今晚的月亮升得很慢。</p>
           <p class="sign">—— 月亮邮局 · 夜班邮差</p>
 
           <div class="name-box">
@@ -1271,7 +1270,7 @@ input,textarea{border-radius:12px}
 
       <div class="owner-note">
         <p class="on-k">店主手记 · 九月十七日</p>
-        <p>那束花是七年前订的。订花的人留了字条，说第二天来取。第二天没有来。花我换过三次水，剪过两次根。后来它干了，我还是没扔。</p>
+        <p>那束花是七年前订的。订花的人留了字条，说雨停之后来取。雨停了，他没有来。花我换过三次水，剪过两次根。后来它干了，我还是没扔。</p>
         <button class="mini-stamp" type="button" data-stamp="0" aria-label="一枚不显眼的纪念邮票" style="right:6px;top:-8px;--rot:6deg"><span>☾</span></button>
       </div>
 
@@ -1641,25 +1640,22 @@ input,textarea{border-radius:12px}
       <div class="ch-head">
         <p class="ch-eyebrow">Final Chapter</p>
         <h2 class="ch-title">最后一封信</h2>
-        <p class="ch-sub">夜更深了，镇上的灯一盏一盏熄掉，只剩下月亮还醒着。</p>
+        <p class="ch-sub">今晚风停了，屋顶的七颗星星也都回到了原位。</p>
         <div class="ch-rule"></div>
       </div>
 
       <article class="paper final-letter" style="margin-top:14px">
         <div class="paper-in">
           <p class="salut">亲爱的<span class="js-name">远方的朋友</span>：</p>
-          <p>这封信写到最后，想说的其实很简单。</p>
-          <p>它本来是写给一个不会回来的人的。我写了很多年，写到雾灯镇有了三条街、一盏路灯、一只会擦杯子的熊。今晚你把它读完了，它就成了给你的。</p>
-          <p>谢谢你替我把这三条街走了一遍。</p>
+          <p>这封信压在抽屉里很久，一直没想好怎么开头。后来想想，面对你好像用不着那么客气——你替我走完了这三条街，这封信就归你了。</p>
           <p class="recall" id="fRecall" hidden></p>
-          <p>往后的日子，希望你有一两件值得期待的小事：一顿热饭，一首忽然听懂的歌，一个像今晚这样没什么用、却让人高兴的晚上。</p>
-          <p>累了就休息。不必把每一天都过得有意义。偶尔发发呆，去一座不存在的小镇上走一走，也很好。</p>
-          <p>雾灯镇的门不会关。想回来的时候，跟着月亮走就是了。</p>
+          <p>我没什么宏大的祝愿要送给你。只希望你往后能经常吃上刚出锅的热饭，在某个普通的傍晚忽然听懂一首老歌，或者拥有一个没什么正经用处、但就是让你觉得特别高兴的晚上。</p>
+          <p>外面太吵的时候，不用非得把每一天都过得很有意义。雾灯镇的灯一直亮着，什么时候想偷个懒，抬头跟着月亮走回来就是了。</p>
           <div class="sign-block">
-            <p class="who">—— 月亮邮局 · 夜班邮差</p>
+            <p class="who">—— 月亮邮局</p>
             <p class="date">Moon Post Office · Midnight</p>
           </div>
-          <p class="ps">P.S. 那颗纸星星，替你收着。它不会灭。</p>
+          <p class="ps">P.S. 那颗纸星星替你收好了，不会灭。我也不会走。</p>
           <span class="corner-note">这封信的纸，是从一本旧账簿上裁下来的。</span>
         </div>
       </article>
@@ -2650,9 +2646,9 @@ if(bearNoteText)bearNoteText.textContent=BEAR_NOTES[todayIndex(BEAR_NOTES.length
    档案室
    ========================================================= */
 var LETTERS=[
-  {no:"No. 001",year:"1998",from:"一个十六岁的人",t:"十年后的我：如果你还记得今晚，说明这封信寄到了。我不问你过得好不好，只问你还记不记得，今天你为什么坐下来写这封信。",sign:"—— No.001 · 写给未来"},
-  {no:"No. 014",year:"2007",from:"不肯署名的人",t:"那天我说的话太重了。这封信写了三次，前两次都撕了，因为写着写着就变成了辩解。这次只写三个字：对不起。",sign:"—— No.014 · 一封道歉信"},
-  {no:"No. 027",year:"2013",from:"住在三条街外的人",t:"不认识你。写这封信，是因为今天在街上看见一个人蹲下来系鞋带，系了很久。我想他一定很累。如果你也累，就坐一会儿。",sign:"—— No.027 · 给有缘人"},
+  {no:"No. 001",year:"1998",from:"一个十六岁的人",t:"写给十年后的你。\n\n我不问你现在过得好不好，也不问你成了什么样的大人。这些答案太重，现在的我接不住。\n\n我只想问你一件事：你还记不记得，今晚我为什么要在台灯下坐下来，铺开信纸，写这封信。",sign:"—— No.001 · 写给未来"},
+  {no:"No. 014",year:"2007",from:"不肯署名的人",t:"那天话说得太重了，话一出口我就知道收不回来。\n\n这封信我一共写了三次。前两次写到一半都被我撕了——写着写着，字句就变了味，全成了替自己找补的辩解。\n\n今晚重新铺开纸，我不打算解释任何事了。这封信里只留三个字：\n\n对不起。",sign:"—— No.014 · 一封道歉信"},
+  {no:"No. 027",year:"2013",from:"住在三条街外的人",t:"我不认识你。\n\n动笔写下这几行字，只是因为傍晚在街角看见一个人蹲下来系鞋带。他系了很久，久到路灯都亮了，也没站起身。我想，他那会儿一定很累。\n\n如果你今晚也觉得累，就在路边坐一会儿吧。不用急着赶路。",sign:"—— No.027 · 给有缘人"},
   {no:"No. 042",year:"年份不详",from:"邮局夜班",t:"我在等一个人。等了很多年。后来我发现，等人这件事，把我变成了一个还不错的人。所以也不算白等。",sign:"—— No.042 · 没有署名"}
 ];
 var archiveLetter=$("#archiveLetter"),archiveText=$("#archiveText"),
@@ -2717,14 +2713,14 @@ function renderFloristStory(){
   step.textContent=stepLabel(s,3);
   keep.innerHTML="";
   if(s.done){
-    body.innerHTML='<p class="story-t">你替那束等了七年的花选了<em>'+s.flower+'</em>。'+FLOWER_MEANING[s.flower]+'。店主把一截干花茎夹进书里递给你，说：替它好好活一次。</p><p class="story-hint">这条线你已经走完。关键的选择不会再改。</p>';
+    body.innerHTML='<p class="story-t">你替那束等了七年的花选了<em>'+s.flower+'</em>作主花。'+FLOWER_MEANING[s.flower]+'。字条的下半段慢慢显出来：<em>「……如果以后没有我提醒，天冷了也要记得多穿一件。花就放在这儿，算我替自己来过了。」</em></p><p class="story-t">店主说，这束花当年一直放到花瓣干透，也没人来认领；字条背面只用铅笔极轻地画了一只停在电线上的鸟。花最后送给了谁，镇上没人说得清。她把一截干花茎夹进书里递给你，说：替它好好活一次。</p><p class="story-hint">这条线你已经走完。关键的选择不会再改。</p>';
     keep.innerHTML=kchip("干花书签");
     return;
   }
   if(s.step===0){
     body.innerHTML='<p class="story-t">花架最里面，有一束包好的干花。绳子下面压着半张字条。</p><div class="story-acts"><button class="choice" type="button" data-fstep="read">读那半张字条</button></div>';
   }else{
-    body.innerHTML='<p class="story-t">字条上写着：<em>「七年前订的花，第二天来取。」</em> 落款没有名字。下半张被撕掉了。你想替他选一朵主花。</p><div class="story-acts">'+
+    body.innerHTML='<p class="story-t">字条上写着：<em>「这阵子辛苦了，其实我一直想找个机会跟你说……」</em> 订花人未留名，只写了取花时间：雨停之后。下半张被撕掉了。你想替他选一朵主花。</p><div class="story-acts">'+
       FLOWERS.map(function(f,i){return '<button class="choice" type="button" data-fstep="pick" data-findex="'+i+'">'+f.n+'</button>'}).join("")+
       '</div><p class="story-hint">选定之后不能更改。终章那封信会记得。</p>';
   }
@@ -2859,14 +2855,14 @@ if($("#stampChip"))$("#stampChip").addEventListener("click",function(){
    月光签
    ========================================================= */
 var FORTUNES=[
-  {v:"今夜不必赶路。",n:"走得慢的人，看见的灯比较多。"},
-  {v:"把话说完，再睡。",n:"没说完的话，会在半夜回来敲门。"},
-  {v:"有人替你把窗留着。",n:"你以为的独自一人，其实一直有一盏灯。"},
-  {v:"花不开，也是在长根。",n:"看不见的部分，也在用力。"},
-  {v:"旧信不必重读。",n:"有些答案，你已经知道了。"},
-  {v:"风向变了。",n:"等不到的回音，就当作它已经到过。"},
-  {v:"月亮缺一点，也还是月亮。",n:"不必等到完整，才允许自己发光。"},
-  {v:"今晚适合早睡。",n:"明天的事，明天再亮。"}
+  {v:"云层散开的时候，月亮会自己走出来。",n:"宜慢行，不必催促。"},
+  {v:"路灯把影子拉得很长，是在替你丈量走过的路。",n:"今晚适合早睡。"},
+  {v:"厨房里还温着一碗热汤，人间烟火最能压惊。",n:"记得按时吃饭。"},
+  {v:"风吹过树梢的声音，听起来很像有人在轻轻翻书。",n:"宜发呆，忌多虑。"},
+  {v:"旧外套的口袋里，偶尔能摸出去年冬天遗忘的硬币。",n:"会有意料之外的小确幸。"},
+  {v:"夜深之后，整条街的安静都是免费借给你用的。",n:"放下手机，听听窗外。"},
+  {v:"没有星星的夜里，地面上的每一扇亮灯的窗户都是坐标。",n:"你并不孤单。"},
+  {v:"做个好梦，梦里不用赶时间，也不用回答任何问题。",n:"万事皆可留待明朝。"}
 ];
 var fortuneBody=$("#fortuneBody"),fortuneBtn=$("#fortuneBtn");
 function todayKey(){
@@ -2902,24 +2898,24 @@ if(fortuneBtn)fortuneBtn.addEventListener("click",function(){
 var MOODS=["累了","开心","想念","说不清"];
 var REPLIES=[
   [
-    "收到你的信了。先把肩膀放下来。今晚不用做任何决定，把灯关小一点，把自己放平。明天的事，明天再说。",
-    "你说累。我不劝你振作，只想告诉你：邮局的椅子一直空着，你可以坐一会儿，不用说话。",
-    "把这句话读三遍：你已经做得够多了。剩下的，交给明天。"
+    "先把肩膀放下来吧。这封信不劝你振作，也不讲什么道理。今晚你不需要做任何决定，邮局门口的长椅一直空着，只管坐一会儿。",
+    "走不动的时候停在原地，并不是退步。把背包卸在脚边，吹吹晚风，等呼吸顺过来了再说。",
+    "这一整天你已经应付了足够多的事。现在天黑了，剩下的交给夜色，你只管闭上眼睛。"
   ],
   [
-    "你的好消息我收到了。替你高兴，也替你把它记在登记簿上——今晚这一页，写的是「有人过得不错」。",
-    "开心的时候要大声一点。月亮听见了，会替你多亮一会儿。",
-    "谢谢你把这个消息寄来。邮局今天收到的信里，这封最轻，也最亮。"
+    "隔着信纸也替你感到高兴。遇到值得开心的事，一定要像这样写下来、说出来才算数。",
+    "快乐是很轻的东西，风一吹就容易散。邮局替你在这张信纸上盖个邮戳留档，以后哪天忘了，随时回来翻看。",
+    "今晚的月色大概也沾了你一点光。好好记住现在这种心里轻快的感觉，它能陪你走很远。"
   ],
   [
-    "想念不是病，是一封信还在路上。你寄出去了，它总会到，只是慢一点。",
-    "你想起的那个人，也许正在另一座城里，忽然抬头看了一眼月亮。",
-    "把想念写下来，就不必一直捧着它了。我替你收着，放在最上层。"
+    "想念不是什么需要治好的毛病，它只是证明有些人和事曾经真切地来过。由着它待一会儿吧，不碍事的。",
+    "有些话如果暂时找不到人说，就先写在信纸上，不贴邮票，也不急着寄出。把它放在窗台上，月亮会替你把话带到。",
+    "距离拉得很远的时候，记忆反而会变得很清晰。你记住的那些微小的细节，本身就是一种重逢。"
   ],
   [
-    "说不清也没关系。信不一定要有主题，人也不一定要有答案。",
-    "有些心情像雾，抓不住，但它会散。你先坐着，我不催你。",
-    "那就先不说了。窗外的月亮也说不清自己为什么亮，可它还是亮了。"
+    "心里堵着一团说不清的情绪也没关系，并不是所有感受都非得找个准确的词来概括。",
+    "有些信本来就是写给夜里看的，不需要逻辑，也不用有开头和结尾。写完就折起来，去睡一觉吧。",
+    "很多在凌晨显得无解的念头，到了天亮都会自己松动。今晚先放过自己，一切等明天醒来再看。"
   ]
 ];
 var mailInput=$("#mailInput"),mailBtn=$("#mailBtn"),replyCard=$("#replyCard"),
