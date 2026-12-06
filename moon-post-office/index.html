@@ -310,15 +310,43 @@ section{position:relative}
   .brand{letter-spacing:.22em;font-size:14px}
   .top-actions{flex:none}
 }
+/* ---------- upgrade : scroll progress / dividers / toast / restart ---------- */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold),#e9d9ae);z-index:70;width:0%}
+.moon-divider{max-width:1060px;margin:0 auto;padding:6px 22px 0;text-align:center;color:var(--mist)}
+.moon-divider .phase{font-size:18px;color:var(--gold);letter-spacing:.6em;text-indent:.6em}
+.moon-divider p{font-family:var(--serif);font-size:13.5px;letter-spacing:.22em;margin:8px 0 0;color:rgba(168,184,200,.9)}
+.moon-divider .line{width:1px;height:44px;background:linear-gradient(180deg,transparent,rgba(201,168,117,.65),transparent);margin:0 auto 10px}
+.progress-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;
+  background:rgba(23,32,51,.88);border:1px solid rgba(201,168,117,.4);color:var(--cream);border-radius:999px;
+  padding:8px 16px;font-size:12.5px;letter-spacing:.14em;font-family:var(--serif);display:none;align-items:center;gap:10px;backdrop-filter:blur(6px)}
+.progress-pill.show{display:inline-flex}
+.progress-pill b{color:var(--gold);font-family:var(--en);font-size:14px}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(64px + env(safe-area-inset-bottom));z-index:90;
+  background:linear-gradient(175deg,#f8f0de,#eee0c6);color:#3d382d;border-radius:10px;padding:13px 20px;max-width:min(440px,90vw);
+  font-family:var(--serif);font-size:14.5px;letter-spacing:.05em;line-height:1.8;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.restart-btn{border:1px solid rgba(201,168,117,.5);background:transparent;color:var(--cream);border-radius:999px;padding:9px 16px;font-size:12.5px;letter-spacing:.16em;font-family:var(--serif);min-height:44px}
+.shoot{position:absolute;width:86px;height:1.5px;background:linear-gradient(90deg,rgba(244,235,221,0),#f4ebdd);transform:rotate(-18deg);border-radius:2px;opacity:0;pointer-events:none}
+.letter-paper p.rv,.final-letter p.rv{opacity:0;transform:translateY(10px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.letter-paper p.rv.in,.final-letter p.rv.in{opacity:1;transform:none}
+.flower.done figcaption,.drawer.read .t{color:var(--gold)}
+.drawer.read{border-color:rgba(201,168,117,.75)}
+.burst-star{position:absolute;width:14px;height:14px;pointer-events:none;z-index:5;color:#f4d696}
+.constellation polyline{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s var(--ease) .2s}
+.constellation.show polyline{stroke-dashoffset:0}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .letter-paper p.rv,.final-letter p.rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="progress-pill" id="progressPill" role="status">今晚的进度 · 星星 <b id="pillStars">0 / 7</b> · 小镇 <b id="pillTown">0 / 3</b></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <header class="topbar">
   <div class="brand">
@@ -334,6 +362,7 @@ section{position:relative}
       <button type="button" data-goto="ch4" aria-label="第四章"><i></i></button>
       <button type="button" data-goto="finale" aria-label="终章"><i></i></button>
     </nav>
+    <button class="restart-btn" id="restartTop" type="button">重新开始</button>
     <button class="icon-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="背景音乐开关" title="八音盒 · 夜曲">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l10-2v11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6.8" cy="18" r="2.6" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="15.5" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg>
     </button>
@@ -402,8 +431,8 @@ section{position:relative}
     <article class="paper letter-paper reveal">
       <div class="inner">
         <p class="salut"><span class="js-name">远方的朋友</span>，你好：</p>
-        <p>见字如面。虽然我们还没有正式认识，但这封信已经在邮局的抽屉里躺了很久——久到纸角微微发黄，久到局长每天擦桌子时，都会顺手把它往阳光的方向挪一挪。</p>
-        <p>雾灯镇不大，一共只有三条街。可镇上的人说，只要心里有一句没来得及说出口的话，人就会在午夜听见邮局的铃铛响。今晚，铃铛为你响了。</p>
+        <p>见字如面。虽然我们还没有正式认识，但这封信已经在邮局的抽屉里躺了很久——久到纸角微微发黄，久到局长每天擦桌子时，都会顺手把它往月光的方向挪一挪。</p>
+        <p>雾灯镇不大，一共只有三条街。镇上的人说，只要心里有一句没来得及说出口的话，人就会在午夜听见邮局的铃铛响。今晚，铃铛为你响了。请不必惊讶——邮局挑收信人，向来只看缘分，不看地址。</p>
         <p>接下来的路不长：去花店坐一坐，在咖啡馆喝点热的，翻一翻档案室的旧信，再替我们把走丢的星星找回来。走到路的尽头，有一份小小的礼物，在等一个认真走完这段路的人。</p>
         <p>不用着急。月亮今晚升得很慢，足够你慢慢来。</p>
         <p class="sign">—— 月亮邮局 · 夜班邮差</p>
@@ -428,6 +457,8 @@ section{position:relative}
     </div>
   </div>
 </section>
+
+<div class="moon-divider" aria-hidden="true"><div class="line"></div><div class="phase">☽ &nbsp;☾</div><p>邮差日记 · 雾灯镇的雾，是从月亮的信封里漏出来的。</p></div>
 
 <!-- ============ 第二章 ============ -->
 <section class="ch2" id="ch2">
@@ -591,6 +622,8 @@ section{position:relative}
   </div>
 </section>
 
+<div class="moon-divider" aria-hidden="true"><div class="line"></div><div class="phase">✦ &nbsp;✦ &nbsp;✦</div><p>出了咖啡馆，风把帽檐吹歪了——星星就是那时走丢的。</p></div>
+
 <!-- ============ 第三章 ============ -->
 <section class="ch3" id="ch3">
   <div class="chapter-head reveal">
@@ -615,6 +648,8 @@ section{position:relative}
     </div>
   </div>
 </section>
+
+<div class="moon-divider" aria-hidden="true"><div class="line"></div><div class="phase">☽ &nbsp;✦ &nbsp;☾</div><p>星星归位时，后堂的盒子轻轻响了一声，像醒了。</p></div>
 
 <!-- ============ 第四章 ============ -->
 <section class="ch4" id="ch4">
@@ -674,7 +709,7 @@ section{position:relative}
       <div class="inner">
         <p class="salut">亲爱的<span class="js-name">远方的朋友</span>：</p>
         <p>这封信写到最后，想说的其实很简单。</p>
-        <p>希望你往后的每一天，都能有一两件值得期待的小事——也许是一顿好吃的早餐，一首忽然听懂的歌，或者一个像今晚这样、没什么用处却让人开心的晚上。</p>
+        <p>希望你往后的每一天，都能有一两件值得期待的小事——也许是一顿好吃的早餐，一首忽然听懂的歌，或者一个像今晚这样、没什么大用处却让人开心的晚上。不必件件都有意义，先开心，再说别的。</p>
         <p>希望你疲惫的时候，可以理直气壮地休息。不必把每一天都过得很有意义，偶尔发发呆、走走神，去一座不存在的小镇上散散步，也很好。</p>
         <p>希望这个小小的世界，能给你带来一点快乐。哪怕只有一点点，这封信就没有白寄。</p>
         <p>雾灯镇的大门不会关。想回来的时候，跟着月亮走就是了。</p>
@@ -687,7 +722,9 @@ section{position:relative}
     <div class="finale-cta reveal">
       <button class="btn" type="button" data-goto="ch2">再逛逛雾灯镇</button>
       <button class="btn solid" type="button" data-goto="prologue">回到邮局门口</button>
+      <button class="btn" type="button" id="restartBtn">重新开始这趟旅程</button>
     </div>
+    <p class="hint-line" style="text-align:center">小提示：点一点序章的月亮，它藏了一句话；集齐五朵花语、四封旧信，也各有回音。</p>
   </div>
   <footer class="colophon">
     <p class="en">The Moon Post Office</p>
@@ -796,7 +833,7 @@ if(hasGsap&&window.ScrollTrigger&&!reduced){
 /* ---------- envelope opening ---------- */
 var envOpened=false;
 function openEnvelope(){
-  if(envOpened)return;envOpened=true;audio();
+  if(envOpened)return;envOpened=true;audio();saveProgress();
   var flap=$("#envFlap"),letter=$("#envLetter"),wax=$("#waxBtn"),hint=$("#envHint");
   var quote=$(".env-quote");
   if(hasGsap&&!reduced){
@@ -847,7 +884,7 @@ stampPop.addEventListener("click",function(e){if(e.target===stampPop)closePop()}
 /* ---------- name ---------- */
 function setName(n){
   n=(n||"").trim().slice(0,12);if(!n)return;
-  state.name=n;
+  state.name=n;saveProgress();
   $$(".js-name").forEach(function(el){el.textContent=n});
   $$("#nameChips .chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-name")===n?"true":"false")});
   sfx("pop");
@@ -876,7 +913,7 @@ function openPanel(key){
   var panel=panels[key];
   if(hasGsap&&!reduced){gsap.fromTo(panel,{opacity:0,y:22},{opacity:1,y:0,duration:0.65,ease:"power3.out"})}
   setTimeout(function(){panel.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"})},60);
-  sfx("paper");
+  sfx("paper");saveProgress();
 }
 $$(".place").forEach(function(p){
   p.addEventListener("click",function(){
@@ -991,7 +1028,7 @@ STAR_POS.forEach(function(pos,i){
 });
 function collectStar(btn,i){
   if(state.stars[i])return;
-  audio();state.stars[i]=true;btn.classList.add("got");
+  audio();state.stars[i]=true;btn.classList.add("got");saveProgress();
   var n=Object.keys(state.stars).length;
   $("#starCount").textContent=n;
   var box=$("#starMsg");box.textContent=STAR_MSGS[i];
@@ -1019,7 +1056,7 @@ $("#toGiftBtn").addEventListener("click",function(){gotoId("ch4")});
 /* ---------- chapter 4 : gift ---------- */
 $("#giftBox").addEventListener("click",function(){
   if(state.giftOpened)return;
-  audio();state.giftOpened=true;
+  audio();state.giftOpened=true;saveProgress();
   var lid=document.getElementById("giftLid"),glow=$("#giftGlow"),note=$("#giftNote");
   if(hasGsap&&!reduced){
     var tl=gsap.timeline();
@@ -1038,8 +1075,232 @@ $("#giftBox").addEventListener("click",function(){
 });
 $("#toFinaleBtn").addEventListener("click",function(){gotoId("finale")});
 
-/* keyboard: Esc closes popover */
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop()});
+/* keyboard: Esc closes popover + panels */
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){closePop();Object.keys(panels).forEach(function(k){panels[k].classList.remove("open")});$$(".place").forEach(function(p){p.setAttribute("aria-expanded","false")})}
+});
+
+/* ---------- upgrade : toast ---------- */
+var toastEl=$("#toast"),toastTimer=null;
+function toast(msg,ms){
+  if(!toastEl)return;
+  toastEl.textContent=msg;toastEl.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},ms||3400);
+}
+
+/* ---------- upgrade : progress pill (syncs from state) ---------- */
+var pill=$("#progressPill");
+function syncPill(){
+  var s=Object.keys(state.stars).length,t=Object.keys(state.visited).length;
+  var ps=$("#pillStars"),pt=$("#pillTown");
+  if(ps)ps.textContent=s+" / 7";if(pt)pt.textContent=t+" / 3";
+  if(pill)pill.classList.toggle("show",envOpened||s>0||t>0);
+}
+setInterval(syncPill,700);
+
+/* ---------- upgrade : scroll progress + gentle parallax ---------- */
+var prog=$("#scrollProgress"),moonEl=$(".moon"),tick=false;
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  var y=h.scrollTop||window.scrollY||0;
+  if(prog)prog.style.width=(max>0?(y/max*100):0)+"%";
+  if(!reduced&&moonEl&&y<window.innerHeight*1.2){
+    moonEl.style.transform="translateY("+(y*0.12)+"px)";
+  }
+  tick=false;
+}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+
+/* ---------- upgrade : occasional shooting star in hero ---------- */
+var heroSec=$("#prologue");
+function shoot(){
+  if(reduced||!heroSec||document.hidden)return;
+  var s=document.createElement("span");s.className="shoot";
+  s.style.left=(15+Math.random()*55)+"%";s.style.top=(6+Math.random()*22)+"%";
+  heroSec.appendChild(s);
+  if(hasGsap){gsap.fromTo(s,{opacity:0,x:0},{opacity:.9,duration:.35,yoyo:true,repeat:1,onComplete:function(){s.remove()}})}
+  else{setTimeout(function(){s.remove()},900)}
+}
+setInterval(shoot,9000);setTimeout(shoot,2600);
+
+/* ---------- upgrade : moon easter egg ---------- */
+if(moonEl){moonEl.style.cursor="pointer";moonEl.setAttribute("role","button");moonEl.setAttribute("tabindex","0");moonEl.setAttribute("aria-label","点一点月亮");
+  var moonTap=function(){audio();sfx("star");toast("月亮说：「今晚替你值夜。你只管慢慢逛，困了就睡——信不会跑，星星也不会。」",4200)};
+  moonEl.addEventListener("click",moonTap);
+  moonEl.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();moonTap()}});
+}
+
+/* ---------- upgrade : letter paragraphs reveal by reading rhythm ---------- */
+$$(".letter-paper p, .final-letter p").forEach(function(p){p.classList.add("rv")});
+if("IntersectionObserver" in window&&!reduced){
+  var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target)}})},{threshold:.25});
+  $$("p.rv").forEach(function(p){rio.observe(p)});
+}else{$$("p.rv").forEach(function(p){p.classList.add("in")})}
+
+/* ---------- upgrade : florist & archive completion echoes ---------- */
+var heardFlowers={},readLetters={};
+$("#flowerRow").addEventListener("click",function(e){
+  var f=e.target.closest(".flower");if(!f)return;
+  heardFlowers[f.getAttribute("data-flower")]=true;f.classList.add("done");
+  if(Object.keys(heardFlowers).length===5){
+    setTimeout(function(){toast("五朵花都听完了。花店老板留的字条背面还有一行：「谢谢你，愿意听花把话说完。」")},650);
+  }
+});
+$("#drawerList").addEventListener("click",function(e){
+  var d=e.target.closest(".drawer");if(!d)return;
+  readLetters[d.getAttribute("data-drawer")]=true;d.classList.add("read");
+  if(Object.keys(readLetters).length===4){
+    setTimeout(function(){toast("四封信都读完了。管理员在登记簿上添了一行：「今夜，有人替旧时光翻了页。」")},650);
+  }
+});
+
+/* ---------- upgrade : paper stars burst when gift opens ---------- */
+var giftBoxEl=$("#giftBox");
+if(giftBoxEl){giftBoxEl.addEventListener("click",function(){
+  if(reduced)return;
+  var stage=$(".gift-stage");if(!stage)return;
+  setTimeout(function(){
+    for(var i=0;i<9;i++){
+      var st=document.createElement("span");st.className="burst-star";st.textContent="✦";
+      st.style.left="50%";st.style.top="36%";st.style.fontSize=(10+Math.random()*10)+"px";
+      stage.appendChild(st);
+      if(hasGsap){var ang=(Math.PI*2*i)/9+Math.random()*.5,dist=90+Math.random()*80;
+        gsap.to(st,{x:Math.cos(ang)*dist,y:Math.sin(ang)*dist-40,rotation:Math.random()*220-110,opacity:0,duration:1.3+Math.random()*.5,ease:"power2.out",onComplete:(function(el){return function(){el.remove()}})(st)});
+      }else{setTimeout((function(el){return function(){el.remove()}})(st),600)}
+    }
+  },700);
+})}
+
+/* ---------- persistence : cross-refresh progress (localStorage, fail-silent) ---------- */
+var SAVE_KEY="moonPostOffice.progress.v1";
+var restoringSave=false;
+function saveProgress(){
+  if(restoringSave)return;
+  try{
+    var data={
+      name:state.name,
+      stars:Object.keys(state.stars),
+      visited:Object.keys(state.visited),
+      giftOpened:!!state.giftOpened,
+      envOpened:!!envOpened
+    };
+    window.localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  }catch(e){/* storage unavailable (private mode / embedded): progress lives for this visit only */}
+}
+function loadProgress(){
+  try{
+    var raw=window.localStorage.getItem(SAVE_KEY);
+    if(!raw)return null;
+    var d=JSON.parse(raw);
+    if(!d||typeof d!=="object")return null;
+    return d;
+  }catch(e){return null}
+}
+function clearProgress(){
+  try{window.localStorage.removeItem(SAVE_KEY)}catch(e){/* nothing to clear */}
+}
+function restoreOpenedEnvelope(){
+  envOpened=true;
+  var flap=$("#envFlap"),letter=$("#envLetter"),wax=$("#waxBtn"),hint=$("#envHint"),quote=$(".env-quote");
+  if(quote)quote.style.display="none";
+  if(wax)wax.style.display="none";
+  if(flap){flap.style.transform="rotateX(165deg)";flap.style.zIndex="1"}
+  if(letter)letter.style.transform="translateY(-92px)";
+  if(hint)hint.textContent="信 拆 开 了 · 向 下 慢 慢 读";
+  var cue=$("#scrollCue");if(cue)cue.style.display="grid";
+}
+function restoreGiftOpened(){
+  state.giftOpened=true;
+  var lid=document.getElementById("giftLid"),glow=$("#giftGlow"),note=$("#giftNote");
+  if(lid)lid.style.transform="translateY(-50px) rotate(-12deg)";
+  if(glow)glow.style.opacity="0.4";
+  if(note)note.classList.add("open");
+  $("#giftHint").textContent="盒子打开了。";
+  $("#toFinaleBtn").disabled=false;
+}
+function restoreProgress(){
+  var d=loadProgress();if(!d)return;
+  restoringSave=true;
+  if(typeof d.name==="string"&&d.name.trim()&&d.name.trim()!=="远方的朋友"){setName(d.name)}
+  else if(typeof d.name==="string"&&d.name.trim()){state.name=d.name.trim().slice(0,12)}
+  if(d.envOpened){restoreOpenedEnvelope()}
+  if(Object.prototype.toString.call(d.visited)==="[object Array]"){
+    d.visited.forEach(function(k){
+      if(panels[k]&&!state.visited[k]){
+        state.visited[k]=true;
+        var card=$('.place[data-place="'+k+'"]');if(card)card.classList.add("done");
+      }
+    });
+    var nv=Object.keys(state.visited).length;
+    if(nv>0)$("#townProgress").textContent="三扇门都等着你 · 已推开 "+nv+" / 3";
+  }
+  if(Object.prototype.toString.call(d.stars)==="[object Array]"){
+    d.stars.forEach(function(k){
+      var i=parseInt(k,10);
+      if(isNaN(i)||i<0||i>=state.starTotal||state.stars[i])return;
+      state.stars[i]=true;
+      var b=$('.game-star[data-star="'+i+'"]');if(b)b.classList.add("got");
+    });
+    var ns=Object.keys(state.stars).length;
+    if(ns>0)$("#starCount").textContent=ns;
+    if(ns===state.starTotal){allStars()}
+  }
+  if(d.giftOpened){restoreGiftOpened()}
+  syncPill();
+  restoringSave=false;
+}
+restoreProgress();
+
+/* ---------- upgrade : restart journey (two-tap confirm, no system dialog) ---------- */
+var restartArmed=false,restartTimer=null;
+function doRestart(){
+  clearProgress();
+  state.name="远方的朋友";state.stars={};state.visited={};state.giftOpened=false;envOpened=false;
+  heardFlowers={};readLetters={};
+  $$(".js-name").forEach(function(el){el.textContent="远方的朋友"});
+  var ni=$("#nameInput");if(ni)ni.value="";
+  $$("#nameChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+  $$(".game-star").forEach(function(b){b.classList.remove("got")});
+  $("#starCount").textContent="0";$("#starMsg").textContent="";
+  $("#constellation").classList.remove("show");
+  var tg=$("#toGiftBtn");tg.disabled=true;tg.textContent="星星还没集齐";
+  var gb=$("#giftBox");gb.disabled=true;
+  var lid=document.getElementById("giftLid");
+  if(hasGsap&&window.gsap){gsap.set(lid,{clearProps:"all"})}else if(lid){lid.style.transform=""}
+  $("#giftGlow").style.opacity="0";$("#giftNote").classList.remove("open");
+  $("#giftHint").textContent="先去集齐七颗星星，盒子才会醒来。";
+  $("#toFinaleBtn").disabled=true;
+  $$(".place").forEach(function(p){p.classList.remove("done");p.setAttribute("aria-expanded","false")});
+  Object.keys(panels).forEach(function(k){panels[k].classList.remove("open")});
+  $("#townProgress").textContent="三扇门都等着你 · 已推开 0 / 3";
+  $$(".flower").forEach(function(f){f.classList.remove("done")});
+  $$(".drawer").forEach(function(d){d.classList.remove("read")});
+  var am=$("#archiveMsg");am.classList.remove("open");am.innerHTML="";
+  $("#flowerMsg").textContent="碰一碰任意一朵花，听它说话。";
+  $("#drinkMsg").textContent="阿棕正等着你点单。";
+  $$("#drinkRow .drink").forEach(function(x){x.setAttribute("aria-pressed","false")});
+  /* reset envelope visuals */
+  var flap=$("#envFlap"),letter=$("#envLetter"),wax=$("#waxBtn"),hint=$("#envHint"),quote=$(".env-quote");
+  if(hasGsap&&window.gsap){gsap.set([flap,letter,wax,quote],{clearProps:"all"})}
+  if(wax)wax.style.display="";if(quote)quote.style.display="";
+  if(flap){flap.style.transform="";flap.style.zIndex=""}
+  if(letter)letter.style.transform="";
+  if(hint)hint.textContent="轻 触 信 封 · 拆 开 它";
+  $("#scrollCue").style.display="none";
+  syncPill();gotoId("prologue");
+  toast("已经回到邮局门口。今晚的故事，从头再讲一遍。");
+}
+function askRestart(){
+  if(!restartArmed){
+    restartArmed=true;toast("再点一次「重新开始」，就会清空今晚的进度，回到邮局门口。");
+    clearTimeout(restartTimer);restartTimer=setTimeout(function(){restartArmed=false},3500);return;
+  }
+  restartArmed=false;clearTimeout(restartTimer);doRestart();
+}
+var rb=$("#restartBtn");if(rb)rb.addEventListener("click",askRestart);
+var rt=$("#restartTop");if(rt)rt.addEventListener("click",askRestart);
 })();
 </script>
 </body>
