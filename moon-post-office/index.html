@@ -409,6 +409,62 @@ a{color:var(--gold)}
 .big-stamp .bs-e{font-family:var(--en);font-style:italic;font-size:10.5px;letter-spacing:.22em;color:#8a7a58}
 .big-stamp .bs-s{font-size:11px;letter-spacing:.18em;color:#6d6350;line-height:1.9}
 
+/* ---------- three doors : storylines ---------- */
+.place .line-status{font-size:12px;color:var(--gold);letter-spacing:.16em;margin:10px 0 0;font-family:var(--serif)}
+.quest{margin-top:22px;border:1px solid rgba(201,168,117,.42);border-radius:12px;padding:20px 22px;background:rgba(23,32,51,.38);text-align:left}
+.quest-tag{font-family:var(--serif);letter-spacing:.3em;font-size:12.5px;color:var(--gold);margin:0 0 12px}
+.quest-body p{font-size:14.5px;line-height:2.05;color:#ddd5bf;margin:0 0 12px;max-width:44em}
+.quest-body p:last-child{margin-bottom:0}
+.quest-body b{color:var(--gold);font-family:var(--serif);font-weight:600}
+.quest-body .keepsake{font-family:var(--serif);color:var(--gold);letter-spacing:.05em;border-top:1px dashed rgba(201,168,117,.35);padding-top:12px}
+.q-next{display:inline-flex;align-items:center;border:1px solid var(--gold);background:transparent;color:var(--cream);border-radius:999px;padding:10px 22px;font-family:var(--serif);font-size:14px;letter-spacing:.14em;min-height:46px;transition:background .3s,color .3s}
+.q-next:hover{background:var(--gold);color:var(--midnight)}
+.choice-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.choice-btn{border:1px solid rgba(201,168,117,.55);background:rgba(32,44,66,.6);color:var(--cream);border-radius:10px;padding:10px 16px;font-family:var(--serif);font-size:14.5px;letter-spacing:.05em;min-height:48px;text-align:left;transition:all .3s;line-height:1.7}
+.choice-btn:hover{border-color:var(--gold);background:rgba(201,168,117,.16)}
+
+/* ---------- moonlight fortune ---------- */
+.fortune-box{border:1px dashed rgba(201,168,117,.42);border-radius:14px;padding:24px 22px;text-align:center;margin-top:28px}
+.fortune-tag{font-family:var(--serif);letter-spacing:.34em;font-size:13px;color:var(--gold);margin:0 0 8px}
+.fortune-intro{color:var(--mist);font-size:13.5px;margin:0 auto 16px;max-width:30em;line-height:1.9}
+.stick-card{margin:18px auto 0;max-width:430px;background:linear-gradient(175deg,#f8f0de,#eee0c6);color:#453f30;border-radius:6px;padding:20px 24px;transform:rotate(-.6deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);text-align:center}
+.stick-text{font-family:var(--serif);font-size:19px;letter-spacing:.06em;margin:0 0 8px;color:#3d3627;line-height:1.9}
+.stick-note{font-size:13.5px;color:#7a6a4d;margin:0;line-height:1.9}
+.stick-day{font-size:11.5px;color:#a08c62;letter-spacing:.14em;margin:10px 0 0}
+
+/* ---------- river lantern ---------- */
+.lantern-box{max-width:900px;margin:26px auto 0;border:1px solid rgba(201,168,117,.3);border-radius:14px;padding:22px}
+.lantern-tag{font-family:var(--serif);letter-spacing:.3em;font-size:13px;color:var(--gold);margin:0 0 8px}
+.lantern-intro{color:#cfc9b8;font-size:14px;line-height:2;margin:0 0 14px;max-width:44em}
+.lantern-row{display:flex;gap:9px;flex-wrap:wrap}
+.lantern-row input{flex:1 1 200px;min-height:48px;border:1px solid rgba(201,168,117,.5);border-radius:8px;background:rgba(32,44,66,.6);color:var(--cream);padding:10px 14px;font-family:var(--serif);font-size:15.5px}
+.lantern-row input::placeholder{color:rgba(168,184,200,.75)}
+.wish-state{color:var(--gold);font-family:var(--serif);font-size:14px;letter-spacing:.05em;margin:12px 0 0;min-height:1.5em;line-height:1.9}
+.river-lantern{position:absolute;width:40px;height:48px;z-index:2;pointer-events:none}
+.rl-body{display:block;width:40px;height:48px;border-radius:46% 46% 42% 42%/58% 58% 38% 38%;background:radial-gradient(circle at 50% 64%,#ffe3ae,#f2b264 55%,#cd843f);box-shadow:0 0 26px 9px rgba(244,180,100,.45);animation:lanternSway 3.8s ease-in-out infinite alternate;position:relative}
+.rl-body::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:18px;height:5px;border-radius:3px;background:#8a5a2e}
+.rl-flame{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:9px;height:13px;border-radius:50%;background:#fff3cf;box-shadow:0 0 10px 4px rgba(255,230,170,.8)}
+@keyframes lanternSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+/* ---------- finale lantern echo + heart mail ---------- */
+.finale-lantern{display:flex;gap:14px;align-items:center;justify-content:center;max-width:700px;margin:28px auto 0;color:var(--warm);font-family:var(--serif);font-size:14.5px;line-height:2;text-align:left}
+.fl-dot{flex:none;width:17px;height:21px;border-radius:46% 46% 42% 42%/58% 58% 38% 38%;background:radial-gradient(circle at 50% 64%,#ffe3ae,#f2b264 60%,#cd843f);box-shadow:0 0 16px 5px rgba(244,180,100,.5);animation:lanternSway 3.8s ease-in-out infinite alternate}
+.mail-box{max-width:700px;margin:34px auto 0;border:1px solid rgba(201,168,117,.35);border-radius:14px;padding:24px;background:linear-gradient(180deg,rgba(39,51,77,.5),rgba(27,38,60,.72));text-align:left;position:relative}
+.mail-tag{font-family:var(--serif);letter-spacing:.3em;font-size:13px;color:var(--gold);margin:0 0 8px}
+.mail-intro{color:#cfc9b8;font-size:14px;line-height:2;margin:0;max-width:44em}
+.mood-row{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.mood-chip{border:1px solid rgba(201,168,117,.55);background:transparent;color:var(--cream);border-radius:999px;padding:9px 20px;font-family:var(--serif);font-size:14.5px;letter-spacing:.1em;min-height:44px;transition:all .3s}
+.mood-chip[aria-pressed="true"]{background:var(--gold);color:var(--midnight);border-color:var(--gold)}
+.reply-card{margin-top:16px;background:linear-gradient(175deg,#f8f0de,#eee0c6);color:#453f30;border-radius:6px;padding:18px 20px;font-family:var(--serif);font-size:15px;line-height:2;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.reply-card .rc-meta{font-size:12px;color:#8a7a58;letter-spacing:.12em;margin:0 0 8px;font-family:var(--sans)}
+.reply-card p{margin:0}
+.folder-btn-row{margin-top:16px}
+.folder-item{border-top:1px dashed rgba(169,143,95,.55);padding:14px 0 4px}
+.folder-item:first-of-type{border-top:0}
+.fi-meta{font-size:12px;color:#a9822f;letter-spacing:.14em;margin:0 0 4px}
+.fi-line{font-size:13.5px;color:#8a7a58;margin:0 0 4px}
+.fi-reply{font-size:14.5px;color:#453f30;line-height:1.95;margin:0;font-family:var(--serif)}
+
 @media(max-width:640px){
   .chapter-dots{display:none}
   .brand{letter-spacing:.22em;font-size:14px}
@@ -577,6 +633,7 @@ a{color:var(--gold)}
         <p class="en">Moonlight Florist</p>
         <h3>月光花店</h3>
         <p>只在月亮升起后开门的花店。花不会说话，但每一朵都藏了一句悄悄话。</p>
+        <p class="line-status" data-line-status="flower">故事线 · 未开始</p>
       </div>
     </button>
 
@@ -599,6 +656,7 @@ a{color:var(--gold)}
         <p class="en">Goodnight Café</p>
         <h3>晚安咖啡馆</h3>
         <p>店员是一只话不多的小熊。它记得每一位客人的口味，和每一句没说完的话。</p>
+        <p class="line-status" data-line-status="cafe">故事线 · 未开始</p>
       </div>
     </button>
 
@@ -617,8 +675,22 @@ a{color:var(--gold)}
         <p class="en">The Old Archive</p>
         <h3>旧时光档案室</h3>
         <p>没有寄出的信都睡在这里。抽屉不会上锁——它们只是在等对的人来打开。</p>
+        <p class="line-status" data-line-status="archive">故事线 · 未开始</p>
       </div>
     </button>
+  </div>
+
+  <div class="wrap">
+    <div class="fortune-box anim">
+      <p class="fortune-tag">月 光 签 筒</p>
+      <p class="fortune-intro">镇口的老邮筒旁边挂着一只签筒，是邮差顺手放的。逛小镇之前摇一支吧——月光签一天只能抽一支，签不挑人，只挑日子。</p>
+      <button class="btn ghost" id="fortuneBtn" type="button">抽一支签</button>
+      <div class="stick-card" id="stickCard" style="display:none">
+        <p class="stick-text" id="stickText"></p>
+        <p class="stick-note" id="stickNote"></p>
+        <p class="stick-day" id="stickDay"></p>
+      </div>
+    </div>
   </div>
 
   <p class="town-note anim">邮差日记 · 雾灯镇的雾，是从月亮的信封里漏出来的。</p>
@@ -692,6 +764,10 @@ a{color:var(--gold)}
       <p class="flower-note" id="flowerNote"></p>
       <p class="flower-msg" id="flowerMsg">碰一碰任意一朵花，听它说话。</p>
       <p class="keeper-note"><b>店主手记</b> · 我年轻时以为，花是开给人看的。后来才知道，花开，是它自己的事；人路过闻到香，是顺便的幸运。所以你也不必开给谁看——开好你自己的就行。花养得久了，我还学会一件事：凋谢不是失败，是把位置让给下一朵。</p>
+      <div class="quest" id="questFlower">
+        <p class="quest-tag">小 镇 故 事 · 未 寄 出 的 花</p>
+        <div class="quest-body" id="questFlowerBody"></div>
+      </div>
     </div>
   </div>
   <div class="screen-nav anim">
@@ -747,6 +823,10 @@ a{color:var(--gold)}
             <p class="t">阿棕的今日便签</p>
             <p>「今天桂花开得好。谁要是心情不好，就给他多放一勺糖——先甜起来，再慢慢讲道理。另：三号桌的客人把伞落下了，我挂在门后，等他哪天路过。」</p>
           </div>
+          <div class="quest" id="questCafe">
+            <p class="quest-tag">小 镇 故 事 · 等 人 的 小 熊</p>
+            <div class="quest-body" id="questCafeBody"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -777,6 +857,10 @@ a{color:var(--gold)}
         <button class="drawer" type="button" data-drawer="3"><span class="no">No. 042</span><span><span class="t">没有署名的信</span><br/><span class="d">年份不详 · 寄件人：没有署名 · 只有一行字，墨迹像是星光</span></span></button>
       </div>
       <div class="archive-msg" id="archiveMsg" role="status"></div>
+      <div class="quest" id="questArchive">
+        <p class="quest-tag">小 镇 故 事 · 寄 错 的 信</p>
+        <div class="quest-body" id="questArchiveBody"></div>
+      </div>
     </div>
   </div>
   <div class="screen-nav anim">
@@ -806,6 +890,15 @@ a{color:var(--gold)}
     </div>
     <p class="star-msg anim" id="starMsg" role="status"></p>
     <div class="star-log" id="starLog"><b>观星记录</b> · 午夜零时，七星归位，在屋顶上排成一把小小的勺子。局长看了一眼，说：邮局的屋顶，今晚算是修好了。记录人：夜班邮差。天气：晴，风停了。</div>
+    <div class="lantern-box anim" id="lanternBox">
+      <p class="lantern-tag">放 河 灯 · 许 个 愿</p>
+      <p class="lantern-intro">星星都归位了。邮差说，镇外的小河今晚也醒着——写一句愿望放进河灯里，它会顺着夜色慢慢升上去，漂到明天的你手边。（也可以不写，心里想一句，也算数。）</p>
+      <div class="lantern-row">
+        <input id="wishInput" type="text" maxlength="30" placeholder="写一句愿望……" autocomplete="off" />
+        <button class="btn" id="wishBtn" type="button">放灯</button>
+      </div>
+      <p class="wish-state" id="wishState"></p>
+    </div>
   </div>
   <div class="screen-nav anim">
     <button class="btn ghost" type="button" data-goto="town">← 回小镇逛逛</button>
@@ -877,6 +970,7 @@ a{color:var(--gold)}
         <p>希望你疲惫的时候，可以理直气壮地休息。不必把每一天都过得很有意义，偶尔发发呆、走走神，去一座不存在的小镇上散散步，也很好。</p>
         <p>希望这个小小的世界，能给你带来一点快乐。哪怕只有一点点，这封信就没有白寄。</p>
         <p>雾灯镇的大门不会关。想回来的时候，跟着月亮走就是了。</p>
+        <p id="questEcho" style="display:none"></p>
         <div class="final-sign">
           <p class="who" style="margin:0">一个认真准备这份礼物的人</p>
           <p class="date">Moon Post Office · Midnight</p>
@@ -887,6 +981,28 @@ a{color:var(--gold)}
     <p class="closing-line anim">—— 邮局打烊语 ——<br/>今夜的信都寄完了。月亮邮局打烊，明日午夜，照常营业。</p>
     <div class="anim" id="stampAlbumWrap" style="display:none;text-align:center;margin-top:24px">
       <button class="btn ghost" id="stampAlbumBtn" type="button">集邮角 · 重看雾灯镇纪念邮票</button>
+    </div>
+    <div class="finale-lantern" id="finaleLantern" style="display:none">
+      <span class="fl-dot" aria-hidden="true"></span>
+      <p style="margin:0">你放的那盏河灯，还在镇外的河面上亮着。<br/><span id="finaleWish"></span></p>
+    </div>
+    <div class="mail-box anim">
+      <p class="mail-tag">心 事 投 递</p>
+      <p class="mail-intro">邮局门口有一只旧邮筒，不问地址，也不催回信。临走前，选一种此刻的心情，把一句话投进去——夜班邮差会当场回你一封短信，收进回信夹，随时能重看。</p>
+      <div class="mood-row" id="moodRow">
+        <button class="mood-chip" type="button" data-mood="tired" aria-pressed="false">累了</button>
+        <button class="mood-chip" type="button" data-mood="happy" aria-pressed="false">开心</button>
+        <button class="mood-chip" type="button" data-mood="miss" aria-pressed="false">想念</button>
+        <button class="mood-chip" type="button" data-mood="vague" aria-pressed="false">说不清</button>
+      </div>
+      <div class="lantern-row">
+        <input id="mailInput" type="text" maxlength="60" placeholder="把这句话投进邮筒……" autocomplete="off" />
+        <button class="btn" id="mailBtn" type="button">投进邮筒</button>
+      </div>
+      <div class="reply-card" id="replyCard" style="display:none"></div>
+      <div class="folder-btn-row">
+        <button class="btn ghost" id="replyFolderBtn" type="button">回信夹 · 还没有回信</button>
+      </div>
     </div>
   </div>
   <div class="screen-nav center anim">
@@ -920,6 +1036,16 @@ a{color:var(--gold)}
   </div>
 </div>
 
+<!-- 回信夹 -->
+<div class="pop" id="replyPop" role="dialog" aria-modal="true" aria-labelledby="replyPopTitle">
+  <div class="pop-card">
+    <p class="en">The Reply Folder</p>
+    <h3 id="replyPopTitle">回信夹</h3>
+    <div id="replyList"></div>
+    <button class="btn solid pop-close" id="replyPopClose" type="button">收好回信夹</button>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -929,7 +1055,9 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var hasGsap=typeof window.gsap!=="undefined";
 
 /* ---------- state ---------- */
-var state={name:"远方的朋友",stars:{},starTotal:7,visited:{},giftOpened:false,stamps:{},stampCelebrated:false};
+var state={name:"远方的朋友",stars:{},starTotal:7,visited:{},giftOpened:false,stamps:{},stampCelebrated:false,
+  lines:{flower:{step:0,flower:-1,done:false},cafe:{step:0,drink:-1,ending:-1,done:false},archive:{step:0,choice:"",done:false}},
+  wish:{text:"",done:false},fortune:{date:"",idx:-1},replies:[]};
 var envOpened=false;
 
 /* ---------- toast ---------- */
@@ -1103,7 +1231,7 @@ $("#stampBtn").addEventListener("click",function(e){
   stampPop.classList.add("open");
   if(hasGsap&&!reduced){gsap.fromTo("#stampPop .pop-card",{y:44,opacity:0},{y:0,opacity:1,duration:0.55,ease:"power3.out"})}
 });
-function closePops(){stampPop.classList.remove("open");var bp=$("#stampBigPop");if(bp)bp.classList.remove("open")}
+function closePops(){stampPop.classList.remove("open");var bp=$("#stampBigPop");if(bp)bp.classList.remove("open");var rp=$("#replyPop");if(rp)rp.classList.remove("open")}
 $("#stampPopClose").addEventListener("click",closePops);
 stampPop.addEventListener("click",function(e){if(e.target===stampPop)closePops()});
 
@@ -1459,6 +1587,296 @@ document.addEventListener("keydown",function(e){
   if(currentScreen==="flower"||currentScreen==="cafe"||currentScreen==="archive"){goTo("town")}
 });
 
+/* ---------- three doors : three storylines converging on one ending ---------- */
+var FLOWER_NAMES=["晚香玉","雾蓝绣球","小金菊","粉山茶","夜丁香"];
+var FLOWER_THEMES=["夜里的思念","说不出口的谢谢","小步走，也算数","晚开也有花期","只给夜里的人闻"];
+var DRINK_NAMES=["月光拿铁","晚安热可可","雾蓝气泡水","桂花乌龙","今夜特调 · 月桂蜂蜜奶"];
+var CAFE_ENDINGS=["谢谢你，每年都来。","今年的桂花，我留了最香的一枝。"];
+var KEEPSAKES={flower:"干花书签",cafe:"杯垫",archive:"旧邮戳"};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function updateTownLines(){
+  $$("[data-line-status]").forEach(function(el){
+    var k=el.getAttribute("data-line-status"),L=state.lines[k];if(!L)return;
+    if(L.done)el.textContent="故事线 · 已走完（信物："+KEEPSAKES[k]+"）";
+    else if(L.step>0)el.textContent="故事线 · 进行中";
+    else el.textContent="故事线 · 未开始";
+  });
+}
+function renderFlowerQuest(){
+  var box=$("#questFlowerBody");if(!box)return;
+  var L=state.lines.flower,h="";
+  if(L.done){
+    h='<p>这条线你已经走完。字条的下半段，后来在订单背面找到了，写的是：「……只要她闻到的时候，能想起那个夏天，就够了。」</p>'
+     +'<p>你替他选的主花是 <b>'+FLOWER_NAMES[L.flower]+'</b>——'+FLOWER_THEMES[L.flower]+'。店主把订单收进账本，又从抽屉里取出一枚干花书签，压在你的信封上，说：这是替他谢你的。</p>'
+     +'<p class="keepsake">信物 · 干花书签（已收好 · 终章的信里会提到它）</p>';
+  }else if(L.step===0){
+    h='<p>店主手记的最后一页，夹着一张褪色的订单。很多年前，有人订了一束花，留了字条，说晚些来取——后来，再也没有出现。花谢了又开，这张订单一直留着。</p>'
+     +'<button type="button" class="q-next" data-q="f1">读字条的上半段 →</button>';
+  }else if(L.step===1){
+    h='<p>字条的上半段，字迹很认真：「这束花，是给一个教会我看月亮的人的。花不用多贵，只要……」下半段被茶渍洇透了，看不清。</p>'
+     +'<p>订单上「主花」一栏一直空着，店主在旁边注了一行小字：等有缘人替他选。</p>'
+     +'<button type="button" class="q-next" data-q="f2">替他选一朵主花 →</button>';
+  }else{
+    h='<p>五朵花都在夜里开着。选一朵，作为那束迟到了很多年的花的主花——选了就记进订单，不能再改了。</p><div class="choice-row">'
+     +FLOWER_NAMES.map(function(n,i){return '<button type="button" class="choice-btn" data-qf="'+i+'">'+n+'</button>'}).join("")
+     +'</div>';
+  }
+  box.innerHTML=h;
+}
+function renderCafeQuest(){
+  var box=$("#questCafeBody");if(!box)return;
+  var L=state.lines.cafe,h="";
+  if(L.done){
+    h='<p>这条线你已经走完。你点了一杯 <b>'+DRINK_NAMES[L.drink]+'</b> 陪阿棕等它那位老客人，又替它把杯垫上没写完的话补完——「'+CAFE_ENDINGS[L.ending]+'」</p>'
+     +'<p>阿棕把那张杯垫压在三号桌的花瓶下面，另取一张干净的塞给你，说：陪等的人，不算外人。</p>'
+     +'<p class="keepsake">信物 · 杯垫（已收好 · 终章的信里会提到它）</p>';
+  }else if(L.step===0){
+    h='<p>你注意到，阿棕擦杯子的时候，总往门口看。问它，它慢吞吞地说：有一位老客人，每年桂花开的时候都来，坐三号桌。今年桂花都快谢了，人还没来。</p>'
+     +'<button type="button" class="q-next" data-q="c1">陪它等一会儿 →</button>';
+  }else if(L.step===1){
+    h='<p>等人的时候，手里得有点热的。选一杯，陪阿棕慢慢等——选哪杯，它都记着。</p><div class="choice-row">'
+     +DRINK_NAMES.map(function(n,i){return '<button type="button" class="choice-btn" data-qd="'+i+'">'+n+'</button>'}).join("")
+     +'</div>';
+  }else{
+    h='<p>你点了一杯 <b>'+DRINK_NAMES[L.drink]+'</b>，慢慢喝着陪它等。阿棕从柜台下面摸出一张杯垫，背面是它写了一半的话：「给每年秋天都来的人——」后面空着。它把笔推给你：后半句，你替它写吧。</p><div class="choice-row">'
+     +CAFE_ENDINGS.map(function(n,i){return '<button type="button" class="choice-btn" data-qe="'+i+'">「'+n+'」</button>'}).join("")
+     +'</div>';
+  }
+  box.innerHTML=h;
+}
+function renderArchiveQuest(){
+  var box=$("#questArchiveBody");if(!box)return;
+  var L=state.lines.archive,h="";
+  if(L.done){
+    if(L.choice==="forward"){
+      h='<p>这条线你已经走完。管理员照着旧地址，把那封信重新投进了邮筒。邮戳落下的时候他说：迟到很多年的信，今天也算出发了。</p>';
+    }else{
+      h='<p>这条线你已经走完。你把信轻轻放回了抽屉，在登记簿上添了一行：「此信有人惦记，请为它留着。」管理员说，档案室最不缺的，就是耐心。</p>';
+    }
+    h+='<p class="keepsake">信物 · 旧邮戳（已收好 · 终章的信里会提到它）</p>';
+  }else if(L.step===0){
+    h='<p>管理员压低声音：有件事只告诉你——柜子最底层，有一封寄错了地址的信。信上写的那条街，镇上根本没有。它在这里躺了很多年，退，也退不回去。</p>'
+     +'<button type="button" class="q-next" data-q="a1">把信取出来看看 →</button>';
+  }else{
+    h='<p>信封已经发脆，字迹却工整：「寄给住在月亮街三号的你。」月亮街——雾灯镇只有三条街，都不叫这个名字。也许收信人早搬走了，也许，这条街只在写信人的心里存在。这封信，该怎么办？</p><div class="choice-row">'
+     +'<button type="button" class="choice-btn" data-qa="forward">照旧地址，转寄出去</button>'
+     +'<button type="button" class="choice-btn" data-qa="keep">留在档案室，等他自己来找</button>'
+     +'</div>';
+  }
+  box.innerHTML=h;
+}
+function finishLineFx(){saveProgress();updateTownLines();renderFinaleEcho()}
+function completeFlower(i){
+  var L=state.lines.flower;L.flower=i;L.done=true;finishLineFx();renderFlowerQuest();
+  toast("信物收好 · 干花书签——那束花的主花，是你选的「"+FLOWER_NAMES[i]+"」。",4400);sfx("open");
+}
+function completeCafe(i){
+  var L=state.lines.cafe;L.ending=i;L.done=true;finishLineFx();renderCafeQuest();
+  toast("信物收好 · 杯垫——阿棕把你补完的那句话，压在了三号桌的花瓶下面。",4400);sfx("open");
+}
+function completeArchive(choice){
+  var L=state.lines.archive;L.choice=choice;L.done=true;finishLineFx();renderArchiveQuest();
+  toast("信物收好 · 旧邮戳——这封信的去处，由你决定了。",4400);sfx("open");
+}
+function onQuestClick(e){
+  var t=(e.target&&e.target.closest)?e.target.closest("[data-q],[data-qf],[data-qd],[data-qe],[data-qa]"):null;
+  if(!t)return;audio();
+  if(t.hasAttribute("data-q")){
+    var q=t.getAttribute("data-q");
+    if(q==="f1"){state.lines.flower.step=1;renderFlowerQuest()}
+    else if(q==="f2"){state.lines.flower.step=2;renderFlowerQuest()}
+    else if(q==="c1"){state.lines.cafe.step=1;renderCafeQuest()}
+    else if(q==="a1"){state.lines.archive.step=1;renderArchiveQuest()}
+    saveProgress();updateTownLines();sfx("paper");
+  }
+  else if(t.hasAttribute("data-qf")){completeFlower(+t.getAttribute("data-qf"))}
+  else if(t.hasAttribute("data-qd")){state.lines.cafe.drink=+t.getAttribute("data-qd");state.lines.cafe.step=2;saveProgress();renderCafeQuest();sfx("drink")}
+  else if(t.hasAttribute("data-qe")){completeCafe(+t.getAttribute("data-qe"))}
+  else if(t.hasAttribute("data-qa")){completeArchive(t.getAttribute("data-qa"))}
+}
+["questFlowerBody","questCafeBody","questArchiveBody"].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener("click",onQuestClick);
+});
+function renderFinaleEcho(){
+  var el=$("#questEcho");if(!el)return;
+  var F=state.lines.flower,C=state.lines.cafe,A=state.lines.archive,parts=[];
+  if(F.done)parts.push("花店里，你替一位没能来取花的人选了"+FLOWER_NAMES[F.flower]+"作主花——那是"+FLOWER_THEMES[F.flower]+"；店主把一枚干花书签压在你的信封上，说这束花，总算有人替它选好了。");
+  if(C.done)parts.push("咖啡馆里，你点了一杯"+DRINK_NAMES[C.drink]+"，陪阿棕等一位迟迟没来的老客人，还替它把杯垫上没写完的话补完——「"+CAFE_ENDINGS[C.ending]+"」写好的那张杯垫，如今压在三号桌的花瓶下面。");
+  if(A.done){
+    if(A.choice==="forward")parts.push("档案室里那封寄错的信，你替它照旧地址转寄了出去。有些话迟到了很多年，可总算上路了——旧邮戳的印样，你收在口袋里。");
+    else parts.push("档案室里那封寄错的信，你让它留在了抽屉里，等收信人自己来找。有些话不必送到，留着，也是一种等——旧邮戳的印样，你收在口袋里。");
+  }
+  if(!parts.length){el.style.display="none";el.textContent="";return}
+  el.style.display="";
+  el.textContent="临走，把今晚在镇上做的几件小事，也记在这封信里——"+parts.join("");
+}
+
+/* ---------- moonlight fortune : one stick a day ---------- */
+var STICKS=[
+  {t:"月有阴晴，心有定处",n:"今晚宜慢，宜把一件事做完，再安心去睡。"},
+  {t:"风停的时候，信就到了",n:"等的那件事，不必再催它，它在路上。"},
+  {t:"小灯不与月争光",n:"不起眼的那份好，也是好，照亮一桌饭就够了。"},
+  {t:"旧信不必重读，旧人可以想起",n:"想念放轻一点，就不会累着自己。"},
+  {t:"路湿，慢慢走，鞋不会脏",n:"急着解决不了的事，先睡一觉再说。"},
+  {t:"花开有时，你也是",n:"你的花期，不在别人的日历上。"},
+  {t:"把伞留给下一个人",n:"顺手的好意，会绕一圈回到你手里。"},
+  {t:"今夜宜早睡，明日有好事",n:"好事不大，但它准时。"}
+];
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function renderFortune(){
+  var card=$("#stickCard"),btn=$("#fortuneBtn");if(!card||!btn)return;
+  var F=state.fortune;
+  if(F.date===todayKey()&&F.idx>=0&&STICKS[F.idx]){
+    var S=STICKS[F.idx];
+    $("#stickText").textContent="「 "+S.t+" 」";
+    $("#stickNote").textContent="小注 · "+S.n;
+    $("#stickDay").textContent="月光签 · 一日一支 · 今天抽到的就是这一支";
+    card.style.display="";btn.textContent="今天的签，已经抽好了";
+  }else{
+    card.style.display="none";btn.textContent="抽一支签";
+  }
+}
+var fortuneBtn=$("#fortuneBtn");
+if(fortuneBtn)fortuneBtn.addEventListener("click",function(){
+  audio();
+  if(state.fortune.date===todayKey()&&state.fortune.idx>=0){toast("今天已经抽过啦——月光签一日一支，就是签筒里这一支。");return}
+  state.fortune.date=todayKey();
+  state.fortune.idx=Math.floor(Math.random()*STICKS.length);
+  saveProgress();renderFortune();sfx("pop");
+  var card=$("#stickCard");
+  if(card&&hasGsap&&!reduced){gsap.fromTo(card,{opacity:0,y:14,rotate:-2},{opacity:1,y:0,rotate:-.6,duration:.6,ease:"power3.out",clearProps:"opacity"})}
+});
+
+/* ---------- river lantern : a wish set afloat ---------- */
+function placeLantern(instant){
+  var skyEl=$("#starSky");if(!skyEl)return;
+  if(skyEl.querySelector(".river-lantern"))return;
+  var l=document.createElement("div");l.className="river-lantern";l.setAttribute("aria-hidden","true");
+  l.innerHTML='<span class="rl-body"><span class="rl-flame"></span></span>';
+  skyEl.appendChild(l);
+  if(instant||reduced||!hasGsap){
+    l.style.left="63%";l.style.top="6%";l.style.transform="scale(.38)";
+  }else{
+    l.style.left="44%";l.style.top="74%";
+    gsap.fromTo(l,{opacity:0},{opacity:1,duration:.9,ease:"power1.out"});
+    gsap.to(l,{left:"63%",top:"6%",scale:.38,duration:7.5,ease:"power1.out"});
+  }
+}
+function renderWish(){
+  var st=$("#wishState"),btn=$("#wishBtn");if(!st||!btn)return;
+  if(state.wish.done){
+    st.textContent="你放的河灯还在天上亮着——「"+state.wish.text+"」。终章里，还能再看见它。";
+    btn.textContent="灯已经放过了";
+    placeLantern(true);
+  }else{
+    st.textContent="";btn.textContent="放灯";
+  }
+}
+function renderFinaleLantern(){
+  var w=$("#finaleLantern");if(!w)return;
+  if(state.wish.done){w.style.display="flex";$("#finaleWish").textContent="「"+state.wish.text+"」"}
+  else{w.style.display="none"}
+}
+var wishBtn=$("#wishBtn");
+if(wishBtn)wishBtn.addEventListener("click",function(){
+  if(state.wish.done){toast("这盏灯已经放过了——它还在天上亮着，终章里能看见。");return}
+  audio();
+  var inp=$("#wishInput");
+  var t=inp?inp.value.trim().slice(0,30):"";
+  state.wish.text=t||"一句没有说出口的愿望";
+  state.wish.done=true;saveProgress();
+  placeLantern(false);renderWish();renderFinaleLantern();sfx("open");
+  toast("河灯带着你的愿望，慢慢升上去了。",4200);
+});
+
+/* ---------- heart mail : the postbox that writes back ---------- */
+var MOODS={tired:"累了",happy:"开心",miss:"想念",vague:"说不清"};
+var REPLIES={
+  tired:[
+    "收到。今晚邮局替你守夜，你这句话，我们压在镇纸下面，不会被风吹走。先睡，剩下的明天再说。",
+    "累了，就把今天轻轻放下吧。雾灯镇的灯都是一盏一盏熄的，没有谁要求你一次全亮。",
+    "这封回信没有别的话，只有一句：你已经做得够多了。把这句话放在枕头边上，今晚用得着。"
+  ],
+  happy:[
+    "太好了。你的开心，我们登记在册了——邮局的册子，难得有一页是亮着写的。愿它保质期长一点。",
+    "读到你的字，局长难得笑了一下。他说，开心要像邮票一样，贴住了，就别轻易撕下来。",
+    "今晚的月亮也圆了一圈，大概是替你高兴的。这份开心我们先替你存着，哪天不开心了，来取。"
+  ],
+  miss:[
+    "想念收到。已经替你折好，今晚的风会往那个方向吹——就算那个人没抬头，也会落在他的窗台上。",
+    "你想念的人，邮局替你记着。有些信不用寄出，光是写下来，想念就轻了一点。",
+    "我们把你的话折成一颗纸星星，挂在邮局的屋檐下。它亮着，说明想念也有人替你看着。"
+  ],
+  vague:[
+    "说不清也没关系。邮局收到的信里，一大半都说不清——这样的心事，先寄存在这里，等哪天清楚了，再来取。",
+    "收到一封没有主题的信。局长说，这类信最真。今晚不必想明白，先好好睡。",
+    "你的这句话，我们读了三遍。有些心情像雾，看不清形状，可它真的在。邮局替你收好。"
+  ]
+};
+var curMood="";
+function renderMailUI(){
+  var btn=$("#replyFolderBtn");if(!btn)return;
+  var n=state.replies.length;
+  btn.textContent=n?("回信夹 · 已收 "+n+" 封回信"):"回信夹 · 还没有回信";
+  $$("#moodRow .mood-chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-mood")===curMood?"true":"false")});
+}
+$$("#moodRow .mood-chip").forEach(function(c){
+  c.addEventListener("click",function(){audio();curMood=c.getAttribute("data-mood");renderMailUI();sfx("pop")});
+});
+function showReplyCard(r){
+  var card=$("#replyCard");if(!card)return;
+  card.innerHTML='<p class="rc-meta">邮局回信 · 你投进去时，心情是「'+MOODS[r.mood]+'」</p><p>'+esc(r.reply)+'</p><p style="text-align:right;font-size:13px;color:#8a7a58;margin-top:8px">—— 月亮邮局 · 夜班邮差</p>';
+  card.style.display="";
+  if(hasGsap&&!reduced){gsap.fromTo(card,{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:"power3.out"})}
+}
+var mailBtn=$("#mailBtn");
+if(mailBtn)mailBtn.addEventListener("click",function(){
+  audio();
+  if(!curMood){toast("先选一种此刻的心情吧——累了、开心、想念，或者说不清。");return}
+  var inp=$("#mailInput");
+  var line=inp?inp.value.trim().slice(0,60):"";
+  if(!line)line="（没有写字，只把心情投了进去）";
+  var pool=REPLIES[curMood];
+  var count=state.replies.filter(function(r){return r.mood===curMood}).length;
+  var r={mood:curMood,line:line,reply:pool[count%pool.length]};
+  state.replies.push(r);saveProgress();
+  if(inp)inp.value="";
+  showReplyCard(r);renderMailUI();sfx("paper");
+  toast("投进去了。邮差当场回了信，就在下面。",3600);
+});
+function openReplyFolder(){
+  var list=$("#replyList");if(!list)return;
+  if(!state.replies.length){
+    list.innerHTML='<p style="font-size:14.5px;line-height:2;color:#6d6350">回信夹还是空的。在终章的邮筒处选一种心情、投一句话进去，夜班邮差会当场回信——回信都收在这里，随时能重看。</p>';
+  }else{
+    list.innerHTML=state.replies.map(function(r,i){
+      return '<div class="folder-item"><p class="fi-meta">第 '+(i+1)+' 封 · 心情：'+MOODS[r.mood]+'</p><p class="fi-line">你投进去的话：「'+esc(r.line)+'」</p><p class="fi-reply">'+esc(r.reply)+'</p></div>';
+    }).join("");
+  }
+  var p=$("#replyPop");if(!p)return;
+  p.classList.add("open");
+  if(hasGsap&&!reduced){gsap.fromTo("#replyPop .pop-card",{y:44,opacity:0},{y:0,opacity:1,duration:.55,ease:"power3.out"})}
+}
+var rfb=$("#replyFolderBtn");if(rfb)rfb.addEventListener("click",function(){audio();openReplyFolder()});
+var rpc=$("#replyPopClose");if(rpc)rpc.addEventListener("click",closePops);
+var replyPopEl=$("#replyPop");if(replyPopEl)replyPopEl.addEventListener("click",function(e){if(e.target===replyPopEl)closePops()});
+
+/* reset hook for the restart flow */
+function resetNewFeatures(){
+  state.lines={flower:{step:0,flower:-1,done:false},cafe:{step:0,drink:-1,ending:-1,done:false},archive:{step:0,choice:"",done:false}};
+  state.wish={text:"",done:false};
+  state.fortune={date:"",idx:-1};
+  state.replies=[];
+  curMood="";
+  var rl=document.querySelector(".river-lantern");if(rl)rl.remove();
+  renderFlowerQuest();renderCafeQuest();renderArchiveQuest();updateTownLines();renderFinaleEcho();renderFortune();renderWish();renderFinaleLantern();renderMailUI();
+  var rc=$("#replyCard");if(rc){rc.style.display="none";rc.innerHTML=""}
+  var wi=$("#wishInput");if(wi)wi.value="";
+  var mi=$("#mailInput");if(mi)mi.value="";
+}
+/* first paint of the new features */
+renderFlowerQuest();renderCafeQuest();renderArchiveQuest();updateTownLines();renderFortune();renderMailUI();
+
 /* ---------- persistence : cross-refresh progress (localStorage, fail-silent) ---------- */
 var SAVE_KEY="moonPostOffice.progress.v1";
 var restoringSave=false;
@@ -1473,7 +1891,11 @@ function saveProgress(){
       envOpened:!!envOpened,
       screen:currentScreen,
       stamps:Object.keys(state.stamps),
-      stampCelebrated:!!state.stampCelebrated
+      stampCelebrated:!!state.stampCelebrated,
+      lines:state.lines,
+      wish:state.wish,
+      fortune:state.fortune,
+      replies:state.replies
     };
     window.localStorage.setItem(SAVE_KEY,JSON.stringify(data));
   }catch(e){/* storage unavailable (private mode / embedded): progress lives for this visit only */}
@@ -1547,6 +1969,33 @@ function restoreProgress(){
     });
   }
   state.stampCelebrated=!!d.stampCelebrated;
+  if(d.lines&&typeof d.lines==="object"){
+    ["flower","cafe","archive"].forEach(function(k){
+      var s=d.lines[k];
+      if(s&&typeof s==="object"){
+        var stp=parseInt(s.step,10);if(!isNaN(stp)&&stp>=0&&stp<=2)state.lines[k].step=stp;
+        state.lines[k].done=!!s.done;
+      }
+    });
+    if(d.lines.flower){var fv=parseInt(d.lines.flower.flower,10);if(!isNaN(fv)&&fv>=0&&fv<5)state.lines.flower.flower=fv}
+    if(d.lines.cafe){
+      var dv=parseInt(d.lines.cafe.drink,10);if(!isNaN(dv)&&dv>=0&&dv<5)state.lines.cafe.drink=dv;
+      var ev=parseInt(d.lines.cafe.ending,10);if(!isNaN(ev)&&(ev===0||ev===1))state.lines.cafe.ending=ev;
+    }
+    if(d.lines.archive&&(d.lines.archive.choice==="forward"||d.lines.archive.choice==="keep")){state.lines.archive.choice=d.lines.archive.choice}
+  }
+  if(d.wish&&typeof d.wish==="object"){
+    if(typeof d.wish.text==="string")state.wish.text=d.wish.text.slice(0,30);
+    state.wish.done=!!d.wish.done&&!!state.wish.text;
+  }
+  if(d.fortune&&typeof d.fortune==="object"){
+    if(typeof d.fortune.date==="string")state.fortune.date=d.fortune.date;
+    var fi=parseInt(d.fortune.idx,10);if(!isNaN(fi)&&fi>=0)state.fortune.idx=fi;
+  }
+  if(isArr(d.replies)){
+    state.replies=d.replies.filter(function(r){return r&&MOODS[r.mood]&&typeof r.reply==="string"}).slice(0,60).map(function(r){return{mood:r.mood,line:String(r.line||"").slice(0,60),reply:String(r.reply).slice(0,300)}});
+  }
+  renderFlowerQuest();renderCafeQuest();renderArchiveQuest();updateTownLines();renderFinaleEcho();renderFortune();renderWish();renderFinaleLantern();renderMailUI();
   updateAlbumBtn();syncPill();
   restoringSave=false;
   if(typeof d.screen==="string"&&ORDER.indexOf(d.screen)>0){jumpTo(d.screen)}
@@ -1559,6 +2008,7 @@ var restartArmed=false,restartTimer=null;
 function doRestart(){
   clearProgress();
   state.name="远方的朋友";state.stars={};state.visited={};state.giftOpened=false;state.stamps={};state.stampCelebrated=false;envOpened=false;
+  resetNewFeatures();
   heardFlowers={};readLetters={};
   $$(".js-name").forEach(function(el){el.textContent="远方的朋友"});
   var ni=$("#nameInput");if(ni)ni.value="";
